@@ -1,0 +1,21 @@
+.pomodoro-dial::before, .pomodoro-dial::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.pomodoro-dial::before {
+  inset: 0;
+  padding: clamp(3px, 0.55vw, 9px);
+  background: repeating-conic-gradient(from -0.75deg, var(--muted-foreground) 0deg 1.5deg, transparent 1.5deg 12deg);
+  opacity: 0.42;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.pomodoro-dial::after {
+  inset: 5%;
+  padding: var(--ring-width);
+  background: conic-gradient(var(--timer-color) var(--timer-progress), var(--border) var(--timer-progress));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}

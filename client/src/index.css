@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: dark;
+  --background: #141416;
+  --foreground: #f2f2f3;
+  --card: #1c1c1f;
+  --muted-foreground: #a4a4ad;
+  --border: #2c2c31;
+  --dock-bottom: calc(20px + env(safe-area-inset-bottom));
+  --dock-height: 56px;
+  --page-actions-bottom: calc(var(--dock-bottom) + var(--dock-height) + 10px);
+  --sidebar: #0b0b0c;
+  --sidebar-foreground: #a4a4ad;
+  --sidebar-accent: #222225;
+  --sidebar-accent-foreground: #f6f6f7;
+  --accent: #29292e;
+  --green: #88d9ba;
+  --ring: #88d9ba;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --dock-bottom: calc(12px + env(safe-area-inset-bottom));
+    --dock-height: 60px;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-primary: var(--foreground);
+  --color-primary-foreground: var(--background);
+  --color-muted: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--ring);
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--sidebar);
+    color: var(--foreground);
+    font: 14px/1.5 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}

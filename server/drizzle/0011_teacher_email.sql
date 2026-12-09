@@ -1,0 +1,1 @@
+ALTER TABLE "teachers" RENAME COLUMN "work_email" TO "email";
