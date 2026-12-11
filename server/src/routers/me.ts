@@ -1,6 +1,4 @@
-import { eq } from "drizzle-orm";
 import { z } from "zod";
-import { users } from "../db/schema.ts";
 import { authedProcedure, router } from "../trpc.ts";
 
 const group = z.object({
@@ -27,15 +25,7 @@ export const meRouter = router({
   setGroup: authedProcedure
     .input(z.object({ group }))
     .mutation(async ({ ctx, input }) => {
-      await ctx.db
-        .update(users)
-        .set({
-          groupFaculty: input.group.faculty,
-          groupId: input.group.id,
-          groupCourse: input.group.course,
-          groupName: input.group.name,
-        })
-        .where(eq(users.id, ctx.user.id));
+      await ctx.repositories.accounts.setGroup(ctx.user.id, input.group);
       return { ok: true };
     }),
 });
