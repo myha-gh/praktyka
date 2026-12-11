@@ -11,7 +11,7 @@ describe("resource records", () => {
     await user.api.projects.save({ id: projectId, title: "Проект" })
     await user.api.tasks.create({ id: taskId, projectId, title: "Завдання", status: "inProgress", due: "2026-12-10", note: "Нотатка" })
     await user.api.notes.save({ id: noteId, projectId, title: "Нотатка", body: "Текст" })
-    await user.api.calendar.save({ id: "block", title: "Блок", className: "", start: "2026-12-07T09:00:00", task: { projectId, taskId } })
+    await user.api.calendar.save({ id: "block", title: "Блок", className: "", start: "2026-12-07T09:00:00", end: "2026-12-07T10:00:00", task: { projectId, taskId } })
     await user.api.preferences.patch({ minutes: { focus: 40, break: 10 }, hiddenSubjects: ["Предмет"] })
     const reloaded = await env.student("workspace@example.com")
     const data = await readResources(reloaded.api)

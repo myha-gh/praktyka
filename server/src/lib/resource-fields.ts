@@ -7,7 +7,8 @@ export const eventFields = z.object({
   id: z.string(), title: z.string(), start: calendarTime, end: calendarTime.optional(), allDay: z.boolean().optional(),
   description: z.string().optional(), meetingLink: z.url().optional(), className: z.string(), timeOverride: z.boolean().optional(),
   task: z.object({ projectId: z.uuid(), taskId: z.uuid() }).optional(),
-}).refine(value => !value.end || value.end > value.start, { message: "Кінець події має бути після початку." })
+}).refine(value => value.allDay === true || value.end !== undefined, { message: "Для події з часом потрібне завершення.", path: ["end"] })
+  .refine(value => !value.end || value.end > value.start, { message: "Кінець події має бути після початку." })
 export const preferencesFields = z.object({
   hiddenSubjects: z.array(z.string()).optional(),
   minutes: z.object({ focus: z.number().int().min(1).max(180), break: z.number().int().min(1).max(180) }).optional(),

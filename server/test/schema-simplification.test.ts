@@ -61,7 +61,7 @@ it("deletes a project and its dependent data without affecting personal notes or
     await owner.api.tasks.create({ id: taskId, projectId, title: "Task", status: "todo" })
     await owner.api.notes.save({ id: linkedNote, projectId, title: "Linked", body: "" })
     await owner.api.notes.save({ id: personalNote, title: "Personal", body: "Keep" })
-    await owner.api.calendar.save({ id: "block", title: "Block", start: "2026-12-07T09:00:00", className: "task-event", task: { projectId, taskId } })
+    await owner.api.calendar.save({ id: "block", title: "Block", start: "2026-12-07T09:00:00", end: "2026-12-07T10:00:00", className: "task-event", task: { projectId, taskId } })
     await owner.api.calendar.save({ id: "personal", title: "Personal", start: "2026-12-07", allDay: true, className: "custom-event" })
     await owner.api.projects.delete({ id: projectId })
     expect(await owner.api.tasks.list()).toEqual([])

@@ -163,3 +163,9 @@ test("TC-021 FR-07 FR-14 (-) an event without an end is rejected and not persist
   const saved = await api.calendar.list()
   expect({ result, saved: saved.length }).toEqual({ result: "BAD_REQUEST", saved: 0 })
 })
+test("TC-022 FR-07 FR-14 (-) an all-day event without an end is accepted and persisted", async () => {
+  const { api } = await student("all-day-without-end")
+  const value = { id: id(), title: "Увесь день", start: "2026-12-10", allDay: true, className: "custom-event" }
+  await api.calendar.save(value)
+  expect(await api.calendar.list()).toMatchObject([{ ...value, end: undefined }])
+})

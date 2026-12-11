@@ -55,7 +55,7 @@ describe("typed workspace resources", () => {
     const projectId = id(), taskId = id()
     await owner.api.projects.save({ id: projectId, title: "Project" })
     await owner.api.tasks.create({ id: taskId, projectId, title: "Task", status: "todo" })
-    const event = { id: "block", title: "Block", start: "2026-12-07T09:00:00", className: "", task: { projectId, taskId } }
+    const event = { id: "block", title: "Block", start: "2026-12-07T09:00:00", end: "2026-12-07T10:00:00", className: "", task: { projectId, taskId } }
     await expect(other.api.calendar.save(event)).rejects.toMatchObject({ code: "NOT_FOUND" })
     await owner.api.calendar.save(event)
     await owner.api.tasks.delete({ id: taskId, projectId })
